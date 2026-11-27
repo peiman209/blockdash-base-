@@ -79,14 +79,46 @@ export default function App() {
       const signer = await provider.getSigner();
       setWallet(await signer.getAddress());
     } catch {
-      alert("Wallet connection was cancelled or failed.");
+    alert("Wallet connection was cancelled or failed.");
+    }
+  }
+
+  async function submitBlockchainRecord(time: number) {
+    const ethereum = (window as any).ethereum;
+
+    if (!ethereum || !wallet) {
+      alert("Connect your wallet first.");
+      return;
+    }
+
+    try {
+      const provider = new BrowserProvider(ethereum);
+      const signer = await provider.getSigner();
+      const network = await provider.getNetwork();
+
+      if (Number(network.chainId) !== 84532) {
+        alert("Please switch to Base Sepolia first.");
+        return;
+      }
+
+      const contract = new Contract(
+        CONTRACT_ADDRESS,
+        CONTRACT_ABI,
+        signer
+      );
+
+      const tx = await contract.submitRecord(time);
+      alert("Transaction sent! Waiting for confirmation...");
+      await tx.wait();
+      alert("Your record is now saved on Base Sepolia!");
+    } catch (error: any) {
+      alert(error.reason || error.message || "Transaction failed.");
     }
   }
 
   async function switchNetwork() {
     const ethereum = (window as any).ethereum;
     if (!ethereum) return;
-
     try {
       await ethereum.request({
         method: "wallet_switchEthereumChain",
