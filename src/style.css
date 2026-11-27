@@ -1,0 +1,343 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #f5f7ff;
+  background: #080b12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 30%, #14253a 0%, transparent 55%),
+    #080b12;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 22px;
+}
+
+.navbar {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #00d9a5;
+  color: #06120f;
+}
+
+.accent {
+  color: #00e6b0;
+}
+
+.wallet-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  color: white;
+  background: #151d2b;
+  border: 1px solid #29374a;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wallet-button:hover {
+  border-color: #00d9a5;
+}
+
+.hero {
+  width: 100%;
+  max-width: 760px;
+  margin: 80px auto 55px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #00dfaa;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.pulse, .network-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00e6a8;
+  box-shadow: 0 0 12px #00e6a8;
+}
+
+h1 {
+  margin: 23px 0 13px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(32px, 7vw, 61px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.15;
+}
+
+h1 span {
+  color: #00e6b0;
+}
+
+.subtitle {
+  max-width: 510px;
+  margin: 0 auto;
+  color: #8794a8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 35px auto 24px;
+}
+
+.stat {
+  min-width: 180px;
+  padding: 17px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  background: #111a27;
+  border: 1px solid #223247;
+  border-radius: 13px;
+  color: #00dfaa;
+}
+
+.stat span {
+  color: #8998ad;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+}
+
+.stat strong {
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+}
+
+.game-area {
+  width: 100%;
+  min-height: 275px;
+  padding: 30px;
+  border: 1px solid #284158;
+  border-radius: 20px;
+  background: #111d2b;
+  color: #00e6b0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: background .2s, border-color .2s;
+}
+
+.game-area strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(18px, 4vw, 27px);
+  letter-spacing: 1px;
+}
+
+.game-area span {
+  color: #9aabc0;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.game-area.waiting {
+  background: #a62b36;
+  border-color: #ff6571;
+  color: white;
+}
+
+.game-area.waiting span {
+  color: #ffe0e3;
+}
+
+.game-area.ready {
+  background: #00d99e;
+  border-color: #5fffd1;
+  color: #061710;
+  box-shadow: 0 0 45px #00d99e40;
+}
+
+.game-area.ready span {
+  color: #073c2e;
+}
+
+.game-area.result {
+  background: #132d36;
+  border-color: #00d9a5;
+}
+
+.game-area.early {
+  background: #30202a;
+  border-color: #e15b6b;
+  color: #ff8792;
+}
+
+.waiting-circle, .target-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.waiting-circle {
+  border: 4px solid #ffffff70;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+
+.target-circle {
+  background: #062b1d;
+  color: #00e6b0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.start-button {
+  width: 100%;
+  margin-top: 19px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 11px;
+  background: #00e0a7;
+  color: #06140f;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.start-button:hover:not(:disabled) {
+  background: #52ffd0;
+  transform: translateY(-2px);
+}
+
+.start-button:disabled {
+  opacity: .45;
+}
+
+.network-note {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #77869b;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.network-dot {
+  width: 6px;
+  height: 6px;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 20px;
+  color: #556174;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding: 20px 15px;
+  }
+
+  .hero {
+    margin-top: 65px;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .stat {
+    min-width: 0;
+    flex: 1;
+    padding: 15px 8px;
+  }
+
+  .stat strong {
+    font-size: 18px;
+  }
+
+  .game-area {
+    min-height: 250px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .wallet-button {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
