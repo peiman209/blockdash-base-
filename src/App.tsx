@@ -46,7 +46,8 @@ export default function App() {
     }, delay);
   }
 
-  async function handleClick() {
+  
+async function handleClick() {
   if (phase === "waiting") {
     if (timer.current) clearTimeout(timer.current);
     setPhase("early");
@@ -58,13 +59,13 @@ export default function App() {
     setReaction(result);
     setPhase("result");
 
+    if (wallet && result >= 50 && result <= 3000) {
+      await submitBlockchainRecord(result);
+    }
+
     if (best === null || result < best) {
       setBest(result);
       localStorage.setItem("blockdash-best", String(result));
-
-      if (wallet && result >= 50 && result <= 3000) {
-        await submitBlockchainRecord(result);
-      }
     }
   }
 }
