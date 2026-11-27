@@ -69,23 +69,42 @@ export default function App() {
   }
 }
 
-async function connectWallet() {
-    const ethereum = (window as any).ethereum;
 
-    if (!ethereum) {
-      alert("Please install Rabby or MetaMask.");
-      return;
-    }
+async function connectWallet() {
+  const ethereum = (window as any).ethereum;
+
+  if (!ethereum) {
+    alert("Please install Rabby or MetaMask.");
+    return;
+  }
+
+  try {
+    await ethereum.request({
+      method: "eth_requestAccounts",
+    });
 
     try {
-      const provider = new BrowserProvider(ethereum);
-      await provider.send("eth_requestAccounts", []);
-      const signer = await provider.getSigner();
-      setWallet(await signer.getAddress());
-    } catch {
-    alert("Wallet connection was cancelled or failed.");
+      await ethereum.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: "0x14A34" }],
+      });
+    } catch (error: any) {
+      if (error.code === 4902) {
+        alert("Please add Base Sepolia to your wallet first.");
+        return;
+      }
+      throw error;
     }
+
+    const provider = new BrowserProvider(ethereum);
+    const signer = await provider.getSigner();
+    setWallet(await signer.getAddress());
+
+    alert("Wallet connected to Base Sepolia!");
+  } catch (error: any) {
+    alert(error.message || "Wallet connection failed.");
   }
+}
 
   async function submitBlockchainRecord(time: number) {
     const ethereum = (window as any).ethereum;
