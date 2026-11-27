@@ -46,26 +46,30 @@ export default function App() {
     }, delay);
   }
 
-  function handleClick() {
-    if (phase === "waiting") {
-      if (timer.current) clearTimeout(timer.current);
-      setPhase("early");
-      return;
-    }
+  async function handleClick() {
+  if (phase === "waiting") {
+    if (timer.current) clearTimeout(timer.current);
+    setPhase("early");
+    return;
+  }
 
-    if (phase === "ready") {
-      const result = Math.round(performance.now() - startedAt.current);
-      setReaction(result);
-      setPhase("result");
+  if (phase === "ready") {
+    const result = Math.round(performance.now() - startedAt.current);
+    setReaction(result);
+    setPhase("result");
 
-      if (best === null || result < best) {
-        setBest(result);
-        localStorage.setItem("blockdash-best", String(result));
+    if (best === null || result < best) {
+      setBest(result);
+      localStorage.setItem("blockdash-best", String(result));
+
+      if (wallet && result >= 50 && result <= 3000) {
+        await submitBlockchainRecord(result);
       }
     }
   }
+}
 
-  async function connectWallet() {
+async function connectWallet() {
     const ethereum = (window as any).ethereum;
 
     if (!ethereum) {
