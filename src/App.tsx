@@ -1,5 +1,16 @@
 
 import { useState, useEffect, useRef } from "react";
+import { Contract } from "ethers";
+
+const CONTRACT_ADDRESS =
+  "0x929f44beb6d736e68eaba801a3ef5b74a3be1b0a";
+
+const CONTRACT_ABI = [
+  "function submitRecord(uint256 reactionTime) external",
+  "function bestTimes(address) view returns (uint256)",
+  "function getRecordCount() view returns (uint256)",
+  "function getRecord(uint256 index) view returns (tuple(address player, uint256 reactionTime, uint256 timestamp))"
+];
 import { Zap, Trophy, Wallet, RotateCcw, Target } from "lucide-react";
 import { BrowserProvider } from "ethers";
 
